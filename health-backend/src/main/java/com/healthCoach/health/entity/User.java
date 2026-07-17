@@ -53,6 +53,9 @@ public class User {
     @OneToMany(mappedBy = "user",cascade = CascadeType.ALL)
     private List<HealthLog> healthLogs = new ArrayList<>();
 
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private List<Consultation> consultations = new ArrayList<>();
     @PrePersist
     public void prePersist(){
         createdAt = LocalDateTime.now();

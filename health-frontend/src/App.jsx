@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./components/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Fitness from "./pages/Fitness";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Signup from "./pages/Signup";
@@ -8,6 +9,7 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Meals from "./pages/Meals";
 import Services from "./pages/Services";
+import NutriDoctor from "./pages/NutriDoctor.jsx";
 import "./App.css";
 
 function App() {
@@ -30,6 +32,16 @@ function App() {
             />
             <Route path="/meals" element={<Meals />} />
             <Route path="/services" element={<Services />} />
+            <Route
+              path="/nutridoctor"
+              element={
+                <ProtectedRoute>
+                  <NutriDoctor />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route path="/fitness" element={<Fitness />} />
           </Routes>
         </main>
       </BrowserRouter>

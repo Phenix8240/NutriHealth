@@ -6,9 +6,9 @@ const NAV_LINKS = [
   { label: "Home", to: "/" },
   { label: "Services", to: "/services" },
   { label: "Meals", to: "/meals" },
-  { label: "Contact", to: "/#contact" },
+  { label: "Fitness", to: "/fitness" },
+  { label: "NutriDoctor", to: "/nutridoctor" },
 ];
-
 function initialsOf(name) {
   if (!name) return "?";
   return name
@@ -26,7 +26,6 @@ export default function Navbar() {
   const navigate = useNavigate();
   const menuRef = useRef(null);
 
-  // Close the profile dropdown on outside click
   useEffect(() => {
     if (!menuOpen) return;
     function handleClickOutside(e) {
@@ -104,6 +103,22 @@ export default function Navbar() {
                     onClick={() => setMenuOpen(false)}
                   >
                     Meal plan
+                  </Link>
+
+
+                  <Link
+                    to="/fitness"
+                    className="block px-4 py-2 text-sm text-[var(--color-text)] hover:bg-[var(--color-primary-light)]"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    Fitness
+                  </Link>
+                  <Link
+                    to="/nutridoctor"
+                    className="block px-4 py-2 text-sm text-[var(--color-text)] hover:bg-[var(--color-primary-light)]"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    NutriDoctor
                   </Link>
                   <button
                     onClick={handleLogout}
