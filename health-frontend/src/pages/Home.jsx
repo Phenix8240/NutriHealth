@@ -40,6 +40,11 @@ const SERVICES = [
     description: "Track BMI, calories, hydration, and progress over time.",
     icon: "💚",
   },
+   {
+    title: "AI Workout Planner",
+    description: "Receive personalized workout routines based on your fitness goal, experience level, equipment, and injuries.",
+    icon: "🏋️",
+  }
 ];
 
 const MEALS = [
