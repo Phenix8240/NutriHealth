@@ -96,9 +96,7 @@ export default function NutriDoctor() {
   return (
     <div className="min-h-screen px-6 py-16 bg-gradient-to-b from-[var(--color-primary-light)] to-[var(--color-bg)]">
       <div className="max-w-3xl mx-auto">
-        <p className="text-xs font-semibold tracking-widest uppercase text-[var(--color-primary)] text-center">
-          AI-assisted triage
-        </p>
+      
         <h1 className="font-display text-4xl font-semibold text-center mt-2 text-[var(--color-primary-dark)]">
           NutriDoctor
         </h1>

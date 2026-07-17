@@ -154,16 +154,16 @@ export default function Fitness() {
   return (
     <div className="min-h-screen px-6 py-16 bg-gradient-to-b from-[var(--color-primary-light)] to-[var(--color-bg)]">
       <div className="max-w-3xl mx-auto">
-        <p className="text-xs font-semibold tracking-widest uppercase text-[var(--color-primary)] text-center">
-          AI-generated program
-        </p>
+
         <h1 className="font-display text-4xl font-semibold text-center mt-2 text-[var(--color-primary-dark)]">
-          Fitness Planner
-        </h1>
-        <p className="text-center text-[var(--color-text-muted)] mt-3 max-w-xl mx-auto">
-          Tell us your goal, experience, and what you have access to — we'll
+           Tell us your goal, experience, and what you have access to — we'll
           build a weekly training split around it.
-        </p>
+        </h1>
+        <img
+          src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=80"
+          alt="Person training with dumbbells"
+          className="mt-8 w-full max-w-2xl mx-auto h-56 sm:h-64 rounded-3xl shadow-xl object-cover"
+        />
 
         <form
           onSubmit={handleSubmit}
@@ -246,11 +246,10 @@ export default function Fitness() {
                     type="button"
                     key={opt.value}
                     onClick={() => handleEquipmentToggle(opt.value)}
-                    className={`text-sm font-medium px-4 py-2 rounded-full border transition-colors ${
-                      active
+                    className={`text-sm font-medium px-4 py-2 rounded-full border transition-colors ${active
                         ? "bg-[var(--color-primary)] text-white border-[var(--color-primary)]"
                         : "border-[var(--color-border)] text-[var(--color-text-muted)] hover:bg-[var(--color-primary-light)]"
-                    }`}
+                      }`}
                   >
                     {opt.label}
                   </button>
@@ -271,11 +270,10 @@ export default function Fitness() {
                     type="button"
                     key={opt.value}
                     onClick={() => handleInjuryToggle(opt.value)}
-                    className={`text-sm font-medium px-4 py-2 rounded-full border transition-colors ${
-                      active
+                    className={`text-sm font-medium px-4 py-2 rounded-full border transition-colors ${active
                         ? "bg-[#C05A3B] text-white border-[#C05A3B]"
                         : "border-[var(--color-border)] text-[var(--color-text-muted)] hover:bg-[#FBEAE3]"
-                    }`}
+                      }`}
                   >
                     {opt.label}
                   </button>
