@@ -221,8 +221,3 @@ No `.env` required by default — API calls are relative (`/api/...`) and rely o
 - [ ] Replace synthetic-data ML model with a trained model on real user outcomes
 - [ ] Add automated tests (frontend + backend)
 
----
-
-## License
-
-This project was built as a final-year academic project. License terms to be determined by the project owner.
