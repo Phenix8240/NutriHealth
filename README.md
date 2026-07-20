@@ -1,223 +1,444 @@
 # NutriHealth
 
-A full-stack health coaching platform combining personalized nutrition planning, AI-assisted symptom triage, and ML-generated fitness programs.
+A full-stack AI-powered health coaching platform combining personalized nutrition planning, AI-assisted symptom triage, adaptive fitness planning, and intelligent health analytics.
 
-NutriHealth helps users track their health goals through three core AI-powered tools: **NutriDoctor** (symptom triage), a **Fitness Planner** (personalized weekly training splits), and a **Meal Planner** (AI-generated diet plans with recipe suggestions).
+NutriHealth helps users improve their lifestyle through three AI-powered modules:
 
----
+- 🩺 NutriDoctor (AI Symptom Triage)
+- 🏋️ AI Fitness Planner
+- 🥗 AI Meal Planner
 
-## Table of Contents
-
-- [Architecture](#architecture)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Frontend Setup](#frontend-setup)
-  - [Backend Setup](#backend-setup)
-  - [ML Service Setup](#ml-service-setup)
-- [Environment Variables](#environment-variables)
-- [API Overview](#api-overview)
-- [Known Issues](#known-issues)
-- [Roadmap](#roadmap)
+The system uses Spring Boot, React, FastAPI, PostgreSQL, and Google Gemini AI to deliver personalized healthcare recommendations.
 
 ---
 
-## Architecture
+# Table of Contents
 
-NutriHealth is composed of three independent services:
+- Architecture
+- Features
+- Tech Stack
+- Project Structure
+- Getting Started
+- Environment Variables
+- Database Configuration
+- API Overview
+- Known Issues
+- Roadmap
+
+---
+
+# Architecture
 
 ```
-┌─────────────────────┐       ┌──────────────────────┐       ┌───────────────────────┐
-│   React Frontend     │──────▶│   Spring Boot API     │──────▶│  Python ML Service      │
-│   (Vite + Tailwind)  │       │   (Java, port 8080)   │       │  (FastAPI, port 8000)   │
-│   port 5173          │       │                        │       │                         │
-└─────────────────────┘       └──────────┬─────────────┘       └───────────────────────┘
-                                          │
-                                          ▼
-                                ┌───────────────────┐
-                                │  Google Gemini API  │
-                                │  (Spring AI client) │
-                                └───────────────────┘
+                         +-----------------------+
+                         |     React Frontend    |
+                         |   (Vite + Tailwind)   |
+                         |      Port 5173        |
+                         +-----------+-----------+
+                                     |
+                                     |
+                              REST API (JSON)
+                                     |
+                                     ▼
+                    +--------------------------------+
+                    |     Spring Boot Backend        |
+                    |           Port 8080            |
+                    +---------------+----------------+
+                                    |
+          +-------------------------+-----------------------+
+          |                         |                       |
+          ▼                         ▼                       ▼
+   PostgreSQL Database       Google Gemini API       Python ML Service
+      (NeonDB / Local)        (Spring AI Client)         (FastAPI)
+            5432                                          Port 8000
 ```
 
-- **Frontend** — React SPA handling auth, meal browsing, and the NutriDoctor / Fitness Planner UIs.
-- **Spring Boot backend** — REST API for auth, meal plans, fitness plans, and nutrition analysis; proxies ML-heavy requests to the Python service and Gemini.
-- **Python ML service** — FastAPI service hosting the diet and fitness recommendation models (`/predict-diet`, `/predict-fitness`).
-- **Gemini AI** — Used via Spring AI's `ChatClient` for text/image nutrition analysis and recipe generation.
+---
+
+# Features
+
+## Authentication
+
+- User Signup
+- User Login
+- JWT Authentication (Future)
+- Secure Session Management
 
 ---
 
-## Features
+## AI Nutrition
 
-- 🔐 **Authentication** — Signup/login with persisted session (localStorage-backed, cross-tab sync).
-- 🥗 **Nutrition Plans** — Personalized meal recommendations based on goals, diet, budget, and cuisine.
-- 📅 **Meal Planner** — Multi-day AI-generated meal plans enriched with recipes.
-- 🍳 **Recipe Generator** — Structured recipes generated from natural-language prompts via Gemini.
-- 🏋️ **Fitness Planner** — Weekly training splits tailored to goal, experience level, equipment, and injuries, with injury-aware exercise substitutions.
-- 🩺 **NutriDoctor (AI-assisted triage)** — Symptom + vitals intake with risk-level triage, red-flag detection, and specialist recommendations.
-- 💚 **Health Monitoring** — BMI, calorie, and hydration tracking.
-- 📱 **Responsive navbar** — Persistent across all routes, with profile dropdown and mobile menu.
+- Personalized Meal Plans
+- Budget-based Meals
+- Indian Cuisine Support
+- AI Recipe Generation
+- Food Nutrition Analysis
 
 ---
 
-## Tech Stack
+## Fitness Planner
 
-**Frontend**
-- React (Vite)
-- React Router
+- Weekly Workout Plan
+- Goal Based Exercises
+- Injury-aware Exercise Suggestions
+- Progressive Training Split
+
+---
+
+## NutriDoctor
+
+- Symptom Analysis
+- Risk Prediction
+- Specialist Recommendation
+- AI Medical Advice
+
+---
+
+## Health Monitoring
+
+- BMI Calculator
+- BMR Calculator
+- TDEE Calculator
+- Water Tracking
+- Calorie Tracking
+- Health Logs
+- Fitness Progress
+
+---
+
+## AI Features
+
+- Explainable AI Recommendations
+- Personalized Meal Suggestions
+- Nutrition Analysis
+- Adaptive Recommendation Engine
+
+---
+
+# Tech Stack
+
+## Frontend
+
+- React
+- Vite
 - Tailwind CSS
 - Axios
+- React Router
 
-**Backend**
-- Spring Boot (Java)
-- Spring AI (`spring-ai-google-genai`) — Gemini integration
-- WebClient (reactive HTTP client to the ML service)
+---
 
-**ML Service**
-- FastAPI (Python)
-- scikit-learn (macro-ratio regression model)
+## Backend
+
+- Java 21
+- Spring Boot
+- Spring Data JPA
+- Spring AI
+- Hibernate
+- Maven
+
+---
+
+## Database
+
+### PostgreSQL
+
+Supports
+
+- Local PostgreSQL
+- Neon Cloud PostgreSQL
+
+ORM
+
+- Hibernate
+- Spring Data JPA
+
+---
+
+## Machine Learning
+
+- Python
+- FastAPI
 - NumPy
-
-**AI / External APIs**
-- Google Gemini (via Spring AI `ChatClient`)
+- scikit-learn
 
 ---
 
-## Project Structure
+## AI
+
+- Google Gemini API
+- Spring AI ChatClient
+
+---
+
+# Project Structure
 
 ```
-health-project/
-├── health-frontend/          # React + Vite app
-│   └── src/
-│       ├── components/       # Navbar, AuthContext, ProtectedRoute
-│       └── pages/            # Home, Login, Signup, Dashboard, Meals,
-│                              # Services, Fitness, NutriDoctor
-├── health/                   # Spring Boot backend
-│   └── src/main/java/com/healthCoach/health/
-│       ├── controller/       # MealController, FitnessController,
-│       │                     # NutritionController, UserController...
-│       ├── service/          # MealService, NutritionService...
-│       ├── dto/               # DietRequest, FitnessRequest, MealPlanResult...
-│       ├── entity/            # MealPlan, User...
-│       └── config/            # MlServiceClient (WebClient wrapper)
-└── ml-service/                # Python FastAPI service
-    ├── main.py                # /predict-diet, /predict-fitness, /health
-    ├── food_db.py              # Food database + scoring engine
-    └── exercise_db.py          # Exercise database + injury substitutions
+health-project
+
+│
+
+├── health-frontend
+
+│ ├── src
+
+│ │ ├── components
+
+│ │ ├── pages
+
+│ │ ├── services
+
+│ │ └── assets
+
+│
+
+├── health
+
+│ ├── controller
+
+│ ├── service
+
+│ ├── repository
+
+│ ├── entity
+
+│ ├── dto
+
+│ ├── config
+
+│ └── security
+
+│
+
+└── ml-service
+
+├── main.py
+
+├── food_db.py
+
+├── exercise_db.py
+
+└── model.py
+
 ```
 
 ---
 
-## Getting Started
+# Getting Started
 
-### Prerequisites
+## Prerequisites
 
+- Java 21+
 - Node.js 18+
-- Java 21+ and Maven
+- Maven
+- PostgreSQL
 - Python 3.10+
-- A Google Gemini API key
+- Google Gemini API Key
 
-### Frontend Setup
+---
 
-```bash
+# Frontend
+
+```
 cd health-frontend
+
 npm install
+
 npm run dev
 ```
 
-Runs on `http://localhost:5173`. Configure a proxy in `vite.config.js` so `/api` requests forward to the Spring Boot backend on port 8080:
+Runs on
 
-```js
-// vite.config.js
-export default {
-  server: {
-    proxy: {
-      "/api": "http://localhost:8080",
-    },
-  },
-};
+```
+http://localhost:5173
 ```
 
-### Backend Setup
+---
 
-```bash
-cd health
+# Backend
+
+```
+cd health-backend
+
 ./mvnw spring-boot:run
 ```
 
-Runs on `http://localhost:8080`. Requires a `GEMINI_API_KEY` (see [Environment Variables](#environment-variables)).
+Runs on
 
-### ML Service Setup
-
-```bash
-cd ml-service
-python -m venv venv
-venv\Scripts\activate        # Windows — use `source venv/bin/activate` on Mac/Linux
-pip install -r requirements.txt
-uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
-
-Runs on `http://localhost:8000`. Verify it's up with:
-
-```bash
-curl http://localhost:8000/health
+http://localhost:8080
 ```
 
 ---
 
-## Environment Variables
+# ML Service
 
-**Backend (`application.properties` / `application.yml`)**
+```
+cd ml-service
+
+python -m venv venv
+
+venv\Scripts\activate
+
+pip install -r requirements.txt
+
+uvicorn main:app --reload --port 8000
+```
+
+Runs on
+
+```
+http://localhost:8000
+```
+
+---
+
+# Database Configuration
+
+## Option 1 : Local PostgreSQL
+
+Install PostgreSQL
+
+Create Database
+
+```
+nutrihealth
+```
+
+application.properties
 
 ```properties
-# Gemini model — see note below on model deprecations
-spring.ai.google.genai.chat.options.model=gemini-3-flash-preview
+spring.datasource.url=jdbc:postgresql://localhost:5432/nutrihealth
+spring.datasource.username=postgres
+spring.datasource.password=your_password
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+```
+
+---
+
+## Option 2 : Neon PostgreSQL Cloud
+
+Create a database on
+
+https://neon.tech
+
+Copy the connection string
+
+Example
+
+```properties
+spring.datasource.url=jdbc:postgresql://ep-example.us-east-2.aws.neon.tech/nutrihealth?sslmode=require
+
+spring.datasource.username=neondb_owner
+
+spring.datasource.password=YOUR_PASSWORD
+
+spring.jpa.hibernate.ddl-auto=update
+
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+```
+
+---
+
+# Environment Variables
+
+application.properties
+
+```properties
+# PostgreSQL
+
+spring.datasource.url=${DATABASE_URL}
+
+spring.datasource.username=${DATABASE_USERNAME}
+
+spring.datasource.password=${DATABASE_PASSWORD}
+
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# Hibernate
+
+spring.jpa.hibernate.ddl-auto=update
+
+spring.jpa.show-sql=true
+
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+
+# Gemini
+
 spring.ai.google.genai.api-key=${GEMINI_API_KEY}
 
-# ML service base URL
+spring.ai.google.genai.chat.options.model=gemini-2.5-flash
+
+# ML Service
+
 ml.service.base-url=http://localhost:8000
 ```
 
-> **Note:** Google periodically restricts older Gemini model strings (e.g. `gemini-2.5-flash`) for new API keys ahead of their official shutdown dates. If you see a `404 ... no longer available` error, check [Google's deprecation page](https://ai.google.dev/gemini-api/docs/deprecations) and update the model string accordingly.
-
-**Frontend**
-
-No `.env` required by default — API calls are relative (`/api/...`) and rely on the Vite dev proxy pointing to the backend.
+---
 
 ---
 
-## API Overview
+# API Overview
 
 | Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/users` | Sign up a new user |
-| `GET` | `/api/users/email/{email}` | Look up a user by email (used for login) |
-| `POST` | `/api/meal-plan/generate/{healthProfileId}` | Generate an AI meal plan |
-| `GET` | `/api/meal-plan/{healthProfileId}` | Fetch a saved meal plan |
-| `PUT` | `/api/meal-plan/regenerate/{healthProfileId}` | Regenerate a meal plan |
-| `DELETE` | `/api/meal-plan/{healthProfileId}` | Delete a meal plan |
-| `POST` | `/api/fitness/predict` | Generate a weekly fitness plan |
-| `POST` | `/api/ai-doctor/consult` | Get an AI-assisted symptom triage |
-| `POST` | `/api/nutrition/text` | Analyze nutrition from a text description |
-| `POST` | `/api/nutrition/image` | Analyze nutrition from a food photo |
-
-> ⚠️ **Security note:** The current login flow (`GET /api/users/email/:email` + client-side password comparison) ships password data to the browser. This should be replaced with a dedicated `POST /api/auth/login` endpoint that performs a hashed password check server-side before any production deployment.
+|----------|--------------------------|--------------------------------|
+| POST | /api/users | Register User |
+| GET | /api/users | Get Users |
+| POST | /api/auth/login | Login |
+| POST | /api/meal-plan/generate | Generate Meal Plan |
+| POST | /api/fitness/predict | Generate Workout Plan |
+| POST | /api/nutrition/text | Nutrition Analysis |
+| POST | /api/nutrition/image | Food Image Analysis |
+| POST | /api/ai-doctor/consult | AI Doctor |
+| GET | /api/health-profile | Health Profile |
+| POST | /api/health-log | Daily Health Log |
 
 ---
 
-## Known Issues
+# Known Issues
 
-- Login performs password verification client-side — flagged as a pre-production blocker (see security note above).
-- Gemini model strings require periodic updates as Google deprecates older versions for new API keys.
-- The ML service's macro-ratio model is trained on synthetic data at startup — swap in a real trained model (`joblib.load("model.pkl")`) once labeled data is available.
+- JWT Authentication is under development.
+- Gemini model versions may require updates.
+- ML models currently use synthetic data.
+- Offline mode is not supported.
 
-## Roadmap
+---
 
-- [ ] Server-side authentication with hashed passwords and a real `/api/auth/login` endpoint
-- [ ] Persist fitness plans (currently generated on-demand, not saved)
-- [ ] User-scoped meal plan history
-- [ ] Replace synthetic-data ML model with a trained model on real user outcomes
-- [ ] Add automated tests (frontend + backend)
+# Roadmap
 
+- [ ] JWT Authentication
+- [ ] OAuth Login
+- [ ] Fitness Progress Tracking
+- [ ] Smartwatch Integration
+- [ ] Wearable Device Support
+- [ ] Food Barcode Scanner
+- [ ] Voice Assistant
+- [ ] AI Chat Health Coach
+- [ ] Doctor Appointment Booking
+- [ ] PostgreSQL Cloud Backup
+- [ ] Docker Deployment
+- [ ] Kubernetes Deployment
+
+---
+
+# Future Scope
+
+- Predictive Disease Analysis
+- Explainable AI
+- Digital Health Twin
+- AI Dietitian
+- AI Personal Trainer
+- Personalized Health Risk Prediction
+- Smart Nutrition Recommendation
+- Adaptive Learning Recommendation Engine
+
+---
+
+# License
+
+MIT License
+
+Copyright © 2026 NutriHealth
